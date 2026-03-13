@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Commissioning Toolkit</title>
+<style>
+body{font-family:Arial;margin:40px;background:#f5f5f5}
+.card{background:white;padding:20px;margin-bottom:20px;border-radius:8px}
+input{padding:6px;margin:5px}
+button{padding:8px 12px}
+.result{font-weight:bold;margin-top:10px}
+</style>
+</head>
+
+<body>
+
+<h1>Commissioning Cheat Sheet</h1>
+
+<div class="card">
+<h2>Duct Area Calculator</h2>
+
+Width (mm)
+<input id="width">
+
+Height (mm)
+<input id="height">
+
+<button onclick="ductArea()">Calculate</button>
+
+<div class="result" id="ductResult"></div>
+</div>
+
+
+<div class="card">
+<h2>Air Capacity (kW)</h2>
+
+Flow (L/s)
+<input id="flow">
+
+ΔT (°C)
+<input id="dt">
+
+<button onclick="kwCalc()">Calculate</button>
+
+<div class="result" id="kwResult"></div>
+</div>
+
+
+<div class="card">
+<h2>Log Mean Temperature Difference</h2>
+
+ΔT1
+<input id="t1">
+
+ΔT2
+<input id="t2">
+
+<button onclick="logT()">Calculate</button>
+
+<div class="result" id="logtResult"></div>
+</div>
+
+
+<script>
+
+function ductArea(){
+let w=document.getElementById("width").value/1000
+let h=document.getElementById("height").value/1000
+let area=w*h
+document.getElementById("ductResult").innerText=
+"Area = "+area.toFixed(3)+" m²"
+}
+
+function kwCalc(){
+let flow=document.getElementById("flow").value/1000
+let dt=document.getElementById("dt").value
+let density=1.2
+let cp=1.02
+let kw=flow*density*cp*dt
+document.getElementById("kwResult").innerText=
+"Capacity = "+kw.toFixed(2)+" kW"
+}
+
+function logT(){
+let t1=parseFloat(document.getElementById("t1").value)
+let t2=parseFloat(document.getElementById("t2").value)
+let lmtd=(t1-t2)/Math.log(t1/t2)
+document.getElementById("logtResult").innerText=
+"LMTD = "+lmtd.toFixed(2)
+}
+
+</script>
+
+</body>
+</html>
